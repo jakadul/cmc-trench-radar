@@ -42,6 +42,8 @@ async function main() {
         : n >= 1e6
           ? `$${(n / 1e6).toFixed(2)}M`
           : `$${n.toFixed(0)}`;
+  const price = (n) =>
+    n === undefined || n === null ? "-" : n >= 1 ? `$${n.toFixed(2)}` : `$${n.toPrecision(4)}`;
   const pct = (n) => (n === undefined || n === null ? "-" : `${n >= 0 ? "+" : ""}${n.toFixed(2)}%`);
 
   if (cmd === "screen") {
@@ -54,7 +56,7 @@ async function main() {
       for (const q of list.slice(0, 10)) {
         console.log(
           `  #${q.rank} ${q.symbol.padEnd(8)} ${q.name.slice(0, 26).padEnd(27)} ` +
-            `${money(q.price).padStart(12)}  chg24h ${pct(q.percentChange24h).padStart(8)}  ` +
+            `${price(q.price).padStart(12)}  chg24h ${pct(q.percentChange24h).padStart(8)}  ` +
             `vol ${money(q.volume24h)}  mcap ${money(q.marketCap)}`
         );
       }

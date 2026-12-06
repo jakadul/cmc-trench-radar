@@ -2,7 +2,7 @@
  * CoinMarketCap API v2 client. Node 20+, ESM, zero deps (native fetch).
  *
  * Endpoints used by this project (named explicitly for the hackathon submission):
- *   - GET /v2/cryptocurrency/listings/latest   market table: price, market cap, 24h change, volume
+ *   - GET /v1/cryptocurrency/listings/latest   market table: price, market cap, 24h change, volume
  *   - GET /v1/cryptocurrency/quotes/latest     single/multi coin deep quote
  *   - GET /v1/cryptocurrency/map               full asset map with date_added (listing radar)
  *   - GET /v1/cryptocurrency/info              logo/description/websites per slug
@@ -41,9 +41,9 @@ export function cmcClient({ apiKey = process.env.CMC_API_KEY, baseUrl = DEFAULT_
   }
 
   return {
-    /** Market table. convert defaults to USD. */
-    listingsLatest({ start = 1, limit = 100, convert = "USD", sort = "market_cap_str", ...rest } = {}) {
-      return get("/v2/cryptocurrency/listings/latest", { start, limit, convert, sort, ...rest });
+    /** Market table. convert defaults to USD. v1 only on Basic/Startup tier (v2 = 404). */
+    listingsLatest({ start = 1, limit = 100, convert = "USD", sort = "market_cap", ...rest } = {}) {
+      return get("/v1/cryptocurrency/listings/latest", { start, limit, convert, sort, ...rest });
     },
     /** Deep quotes by id or symbol, e.g. ids: "1,1027" or symbols: "BTC,ETH". */
     quotesLatest({ id, symbol, convert = "USD" } = {}) {

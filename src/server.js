@@ -38,6 +38,7 @@ const HTML = `<!doctype html>
     <div id="vol" class="sub"></div></div>
   <div class="card"><h2>New listings (30d window)</h2><div class="big" id="new">…</div>
     <div id="chains" class="sub"></div></div>
+  <div class="card"><h2>Newest on CMC</h2><div id="recent" class="sub" style="font-size:13px">…</div></div>
 </div>
 <div class="tabs" id="tabs"></div>
 <div class="card" id="table">loading…</div>
@@ -69,8 +70,10 @@ function render(){
   document.getElementById("cap").textContent="total "+money(g.totalMarketCap);
   document.getElementById("mcap").innerHTML=\`<span class="\${pcls(g.totalVolume24h)}">\${money(g.totalVolume24h)}</span>\`;
   document.getElementById("vol").textContent="24h volume · "+(g.activeCryptos??"-")+" active coins";
-  document.getElementById("new").textContent="+"+r.newSinceSnapshot;
-  document.getElementById("chains").textContent=(r.windowByChain||[]).slice(0,3).map(c=>c[0]+" "+c[1]).join(" · ")||r.note;
+  document.getElementById("new").textContent="+"+(r.listedInWindow??r.newSinceSnapshot);
+  document.getElementById("chains").textContent=(r.windowByChain||[]).slice(0,4).map(c=>c[0]+" "+c[1]).join(" · ")||r.note;
+  document.getElementById("recent").innerHTML=(r.recent||[]).slice(0,7).map(x=>
+    "<div>"+x.symbol+' <span style="color:#8b93a1">'+x.name.slice(0,20)+'</span> <span style="color:#f7931a">'+(x.dateAdded||"").slice(0,10)+"</span> "+(x.chain||"")+"</div>").join("");
   render();
  }catch(e){document.getElementById("table").innerHTML='<div class="err">'+e.message+"</div>"}
 })();
